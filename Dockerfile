@@ -12,6 +12,8 @@ RUN python -m pip install --upgrade pip
 
 RUN python -m pip install --no-cache-dir -r requirement.txt
 
-EXPOSE 5001
+ENV PYTHONUNBUFFERED=1
 
-CMD ["python", "app.py"]
+EXPOSE 10000
+
+CMD ["sh", "-c", "gunicorn --bind 0.0.0.0:${PORT:-10000} --workers 1 --threads 2 --timeout 120 app:app"]
